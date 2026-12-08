@@ -77,6 +77,7 @@ html {
    ========================================== */
 header {
     display: flex;
+    gap: 24px;
     justify-content: space-between;
     align-items: center;
     padding: 20px 4%;
@@ -118,9 +119,31 @@ header nav ul li a{
     border-radius: 6px;
 }
 
-header nav ul li a:hover{
-    color: #0073e6;
-    background-color: rgba(0, 115, 230, 0.1);
+
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: #888;
+  padding-bottom: 6px;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff;
+}
+
+/* The active bar */
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background-color: #3b82f6;
 }
 
 /* ==========================================
@@ -202,7 +225,7 @@ section h2 strong {
 }
 
 #home > div:first-child > p:nth-of-type(3) {
-    color: #94a3b8;
+    color: #dacfcf;
     font-size: 1.05rem;
     line-height: 1.7;
     margin-bottom: 25px;
@@ -409,6 +432,10 @@ section h2 strong {
     gap: 30px;
 }
 
+#About span {
+  color: #087cf0;
+}
+
 #About p {
     color: #94a3b8;
     line-height: 1.8;
@@ -472,43 +499,342 @@ iframe {
 /* ==========================================
    4. EDUCATION SECTION (#Education)
    ========================================== */
+
 #Education {
     background-color: #0b1120;
-}
 
-#Education article {
-    background-color: #1e293b;
-    border-radius: 12px;
-    padding: 30px;
+    width: 92%;
+    max-width: 1450px;
+    margin: 35px auto;
+    padding: 40px 4%;
+
     border: 1px solid #334155;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+    border-radius: 16px;
+
+    box-sizing: border-box;
 }
 
-#Education h3 {
-    color: #0073e6;
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-}
-
-#Education h4 {
-    color: #f8fafc;
-    font-size: 1.1rem;
+/* Section Heading */
+#Education > p {
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     margin-bottom: 12px;
 }
 
-#Education ul {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+#Education > h2 {
+    color: #f8fafc;
+    font-size: 30px;
+    margin-bottom: 28px;
 }
 
-#Education ul li {
-    color: #94a3b8;
+/* Main Article */
+#Education article {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    box-sizing: border-box;
 }
+
+/* Degree Information Box */
+#Education article > div:first-child {
+    background: #1e293b !important;
+
+    border: 1px solid #334155 !important;
+    border-radius: 12px;
+
+    padding: 20px !important;
+    margin: 0;
+
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+#Education article > div:first-child:hover {
+    border-color: #087cf0 !important;
+}
+
+/* Degree Title */
+#Education article > div h3 {
+    color: #087cf0;
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* University and Degree Details */
+#Education article > div p {
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#Education article > div p em {
+    color: #7baad8;
+}
+
+/* Coursework Heading */
+#Education article > div:nth-child(2) h4 {
+    color: #f8fafc;
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+/* Coursework Grid */
+#Education article > div:nth-child(2) ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+    padding: 0;
+    margin: 0;
+
+    list-style: none !important;
+}
+
+/* Coursework Boxes */
+#Education article > div:nth-child(2) ul li {
+    display: flex;
+    align-items: center;
+
+    background: #25344a !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin: 0;
+
+    min-height: 58px;
+    box-sizing: border-box;
+
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.5;
+
+    transition: all 0.3s ease;
+}
+
+/* Coursework Hover Effect */
+#Education article > div:nth-child(2) ul li:hover {
+    border-color: #087cf0 !important;
+    background: #293b55 !important;
+    transform: translateY(-3px);
+}
+
+/* Remove Unwanted Bullets */
+#Education article > div:nth-child(2) ul li::before,
+#Education article > div:nth-child(2) ul li::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Academic Highlights Box */
+#Education article > div:nth-child(3) {
+    background: rgba(8, 124, 240, 0.06) !important;
+
+    border: 1px solid rgba(8, 124, 240, 0.3) !important;
+    border-radius: 12px;
+
+    padding: 20px !important;
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+/* Academic Highlights Heading */
+#Education article > div:nth-child(3) h4 {
+    color: #f8fafc;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+/* Academic Highlights Paragraph */
+#Education article > div:nth-child(3) p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+    #Education {
+        width: 94%;
+        padding: 30px 3%;
+    }
+
+    #Education article > div h3 {
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    #Education {
+        width: 94%;
+        margin: 20px auto;
+        padding: 24px 16px;
+        border-radius: 12px;
+    }
+
+    #Education > h2 {
+        font-size: 25px;
+    }
+
+    #Education article {
+        gap: 18px;
+    }
+
+    #Education article > div:first-child {
+        padding: 16px !important;
+    }
+
+    #Education article > div h3 {
+        font-size: 19px;
+    }
+
+    #Education article > div:nth-child(2) ul {
+        grid-template-columns: 1fr;
+    }
+
+    #Education article > div:nth-child(2) ul li {
+        font-size: 13px;
+    }
+
+    #Education article > div:nth-child(3) {
+        padding: 16px !important;
+    }
+}
+
+#Education {
+    width: 90%;
+    max-width: 1350px;
+    margin: 30px auto;
+    padding: 32px 4%;
+
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+/* Section Heading */
+#Education > h2 {
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+/* Main Content Spacing */
+#Education article {
+    gap: 19px;
+}
+
+/* Degree Information Box */
+#Education article > div:first-child {
+    padding: 18px !important;
+    border-radius: 11px;
+}
+
+#Education article > div:first-child h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+#Education article > div:first-child p {
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* Coursework Heading */
+#Education article > div:nth-child(2) h4 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* Coursework Grid */
+#Education article > div:nth-child(2) ul {
+    gap: 11px 13px;
+}
+
+/* Coursework Boxes */
+#Education article > div:nth-child(2) ul li {
+    min-height: 54px;
+    padding: 13px 15px;
+
+    font-size: 13.5px;
+    line-height: 1.5;
+
+    border-radius: 10px;
+}
+
+/* Academic Highlights Box */
+#Education article > div:nth-child(3) {
+    padding: 18px !important;
+    border-radius: 11px;
+}
+
+#Education article > div:nth-child(3) h4 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+#Education article > div:nth-child(3) p {
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #Education {
+        width: 94%;
+        padding: 28px 3%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #Education {
+        width: 94%;
+        padding: 22px 15px;
+        margin: 20px auto;
+    }
+
+    #Education article {
+        gap: 16px;
+    }
+
+    #Education article > div:first-child h3 {
+        font-size: 18px;
+    }
+
+    #Education article > div:nth-child(2) ul {
+        grid-template-columns: 1fr;
+    }
+
+    #Education article > div:nth-child(2) ul li {
+        padding: 13px;
+    }
+
+    #Education article > div:nth-child(3) {
+        padding: 16px !important;
+    }
+}
+
 
 /* ==========================================
    5. SKILLS SECTION (#Skills)
@@ -733,6 +1059,13 @@ iframe {
    ========================================== */
 section[id="Experience&Activities"] {
     background-color: #0f172a;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+section[id="Experience&Activities"] article:hover {
+    transform: translateY(-5px);
+    border-color: rgba(8, 124, 240, 0.4);
+    box-shadow: 0 12px 30px rgba(8, 124, 240, 0.15);
 }
 
 section[id="Experience&Activities"] > div > h2{
