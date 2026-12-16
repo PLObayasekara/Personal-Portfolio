@@ -1,6 +1,4 @@
-/* ==========================================
-   1. RESET & BASE STYLES
-   ========================================== */
+/* ========================================== RESET & BASE STYLES ========================================== */
 * {
     margin: 0;
     padding: 0;
@@ -23,9 +21,11 @@ body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a { color: inherit; text-decoration: none; }
+
 .site-header {
   width: min(var(--max-width), calc(100% - 64px));
   min-height: 82px;
@@ -52,29 +52,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/*For Mobile & Tablet responsive Display*/
-@media (max-width: 850px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-        padding: 15px 5%;
-    }
-
-    header nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    header nav ul li a {
-        font-size: 0.85rem;
-        padding: 4px 8px;
-    }
-}
-
-/* ==========================================
-   2. HEADER & NAVIGATION
-   ========================================== */
+/* ========================================== HEADER & NAVIGATION  ========================================== */
 header {
     display: flex;
     gap: 24px;
@@ -87,18 +65,18 @@ header {
     z-index: 1000;
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-color);
-    border: 2px solid#444;
+    border: 2px solid #444;
     border-radius: 10px 4px 4px 18px;
 }
 
-header h2{
+header h2 {
     color: #0073e6;
     font-size: 1.6rem;
     font-weight: 700;
     margin: 0;
 }
 
-header nav ul{
+header nav ul {
     display: flex;
     justify-content: space-between;
     gap: 20px;
@@ -106,7 +84,7 @@ header nav ul{
     list-style: none;
 }
 
-header nav ul li a{
+header nav ul li a {
     color: #f8fafc;
     text-decoration: none;
     font-weight: 500;
@@ -114,12 +92,8 @@ header nav ul li a{
     padding: 6px 12px;
     border-radius: 6px;
     transition: all 0.3s ease;
-
     background-color: rgba(0,0,0,0);
-    border-radius: 6px;
 }
-
-
 
 .nav-link {
   position: relative;
@@ -134,7 +108,6 @@ header nav ul li a{
   color: #fff;
 }
 
-/* The active bar */
 .nav-link.active::after {
   content: "";
   position: absolute;
@@ -146,15 +119,12 @@ header nav ul li a{
   background-color: #3b82f6;
 }
 
-/* ==========================================
-   1. GLOBAL SECTION STYLING & BASE RESET
-   ========================================== */
+/* ========================================== GLOBAL SECTION STYLING & BASE RESET  ========================================== */
 section {
     padding: 70px 8%;
     border-bottom: 1px solid #334155;
 }
 
-/* Section Sub-titles (Subtitle Tagline) */
 section > div > p:first-child,
 section > p:first-child {
     color: #38bdf8;
@@ -165,7 +135,6 @@ section > p:first-child {
     text-transform: uppercase;
 }
 
-/* Section Headings */
 section h2 {
     font-size: 2.2rem;
     color: #f8fafc;
@@ -177,9 +146,7 @@ section h2 strong {
     color: #0073e6;
 }
 
-/* ==========================================
-   2. HOME SECTION (#home)
-   ========================================== */
+/* ========================================== HOME SECTION (#home)  ========================================== */
 #home {
     min-height: 85vh;
     display: flex;
@@ -216,8 +183,7 @@ section h2 strong {
     color: #0073e6;
     margin-bottom: 20px;
     font-weight: 800;
-
-    background: linear-gradient(135deg, #5d92e7 0%, #49205d 100%);
+    background: linear-gradient(135deg, #ca6767 0%, #0792c0 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -256,6 +222,7 @@ section h2 strong {
     display: flex;
     gap: 35px;
     margin-bottom: 35px;
+    flex-wrap: wrap;
 }
 
 #home div:nth-of-type(1) > div:nth-of-type(2) a {
@@ -301,7 +268,7 @@ section h2 strong {
 }
 
 .stat-card {
-  flex: 1; /* Makes all three cards equal-sized */
+  flex: 1;
   background: rgba(18, 27, 48, 0.7);
   border: 3px solid rgba(8, 124, 240, 0.2);
   border-radius: 12px;
@@ -331,13 +298,6 @@ section h2 strong {
   letter-spacing: 0.5px;
 }
 
-/* Responsive adjustment for smaller screens */
-@media (max-width: 768px) {
-  .stats-container {
-    flex-direction: column;
-  }
-}
-
 #home div:nth-of-type(1) > div:nth-of-type(3) > div {
     display: flex;
     flex-direction: column;
@@ -365,20 +325,20 @@ section h2 strong {
 }
 
 .profile {
-    min-height: 490px; 
-    display: flex; 
-    place-items: center; 
-    position: relative; 
+    min-height: 490px;
+    display: flex;
+    place-items: center;
+    position: relative;
     justify-content: center;
     align-items: center;
-
+    width: 100%;
 }
 
 .profile-portrait {
-    width: min(450px, 100%); 
-    aspect-ratio: 1; 
+    width: min(450px, 100%);
+    aspect-ratio: 1;
     border-radius: 50%;
-       background: radial-gradient(
+    background: radial-gradient(
         circle,
         rgba(34, 197, 253, 0.9) 0%,
         rgba(8, 124, 240, 0.75) 30%,
@@ -392,15 +352,14 @@ section h2 strong {
     align-items: center;
     filter: blur(25px);
     z-index: 1;
-
 }
 
 .portrait-placeholder {
     width: min(450px, 100%);
-    position: relative; 
+    position: relative;
     z-index: 2;
-    display: flex; 
-    align-items: center; 
+    display: flex;
+    align-items: center;
     justify-content: center;
 }
 
@@ -409,7 +368,7 @@ section h2 strong {
     width: 420px;
     height: auto;
     object-fit: contain;
-    border-radius: 50%; /* Optional: removes hard square edges if the image isn't pre-cropped */
+    border-radius: 50%;
     z-index: 3;
     max-width: 100%;
     filter: drop-shadow(0 0 35px rgba(34, 197, 253, 0.35));
@@ -420,13 +379,11 @@ section h2 strong {
     transform: scale(1.04);
 }
 
-/* ==========================================
-   3. ABOUT SECTION (#About)
-   ========================================== */
+/* ========================================== ABOUT SECTION (#About) ========================================== */
 #About {
     background-color: #0f172a;
     display: flex;
-    flex-direction: row; /* Element දෙක එක ළඟ තබයි */
+    flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
     gap: 30px;
@@ -474,47 +431,42 @@ iframe {
 
 .about-container {
   display: flex;
-  flex-direction: row; /* Element දෙක එක ළඟ තබයි */
+  flex-direction: row;
   justify-content: space-between;
   align-items: flex-start;
   gap: 30px;
 }
 
 .about-content {
-  flex: 1; /* වම් පැත්තේ විස්තර ටික */
+  flex: 1;
+  min-width: 0;
 }
 
 .map-container {
-  flex: 1; /* දකුණු පැත්තේ Map එක */
+  flex: 1;
   width: 100%;
+  min-width: 0;
 }
 
 .map-container iframe {
   width: 100%;
   height: 100%;
-  min-height: 300px; /* Map එකට සුදුසු උස ප්‍රමාණයක් ලබාදීමට */
-  border-radius: 8px; /* Map එකේ මුලු රවුම් කිරීමට (Optional) */
+  min-height: 300px;
+  border-radius: 8px;
 }
 
-/* ==========================================
-   4. EDUCATION SECTION (#Education)
-   ========================================== */
-
+/* ========================================== EDUCATION SECTION (#Education)  ========================================== */
 #Education {
     background-color: #0b1120;
-
-    width: 92%;
-    max-width: 1450px;
-    margin: 35px auto;
-    padding: 40px 4%;
-
+    width: 90%;
+    max-width: 1350px;
+    margin: 30px auto;
+    padding: 32px 4%;
     border: 1px solid #334155;
     border-radius: 16px;
-
     box-sizing: border-box;
 }
 
-/* Section Heading */
 #Education > p {
     color: #38bdf8;
     font-size: 14px;
@@ -525,38 +477,30 @@ iframe {
 
 #Education > h2 {
     color: #f8fafc;
-    font-size: 30px;
-    margin-bottom: 28px;
+    font-size: 28px;
+    margin-bottom: 24px;
 }
 
-/* Main Article */
 #Education article {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
-
     width: 100%;
     padding: 0 !important;
     margin: 0 !important;
-
     display: flex;
     flex-direction: column;
-    gap: 22px;
-
+    gap: 19px;
     box-sizing: border-box;
 }
 
-/* Degree Information Box */
 #Education article > div:first-child {
     background: #1e293b !important;
-
     border: 1px solid #334155 !important;
-    border-radius: 12px;
-
-    padding: 20px !important;
+    border-radius: 11px;
+    padding: 18px !important;
     margin: 0;
-
     box-sizing: border-box;
     transition: border-color 0.3s ease;
 }
@@ -565,281 +509,89 @@ iframe {
     border-color: #087cf0 !important;
 }
 
-/* Degree Title */
 #Education article > div h3 {
     color: #087cf0;
-    font-size: 23px;
+    font-size: 21px;
     line-height: 1.5;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
-/* University and Degree Details */
 #Education article > div p {
     color: #e2e8f0;
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 13.5px;
+    line-height: 1.6;
 }
 
 #Education article > div p em {
     color: #7baad8;
 }
 
-/* Coursework Heading */
 #Education article > div:nth-child(2) h4 {
     color: #f8fafc;
-    font-size: 17px;
-    margin-bottom: 14px;
+    font-size: 16px;
+    margin-bottom: 12px;
 }
 
-/* Coursework Grid */
 #Education article > div:nth-child(2) ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 13px;
+    gap: 11px 13px;
     padding: 0;
     margin: 0;
-
     list-style: none !important;
 }
 
-/* Coursework Boxes */
 #Education article > div:nth-child(2) ul li {
     display: flex;
     align-items: center;
-
     background: #25344a !important;
     border: 1px solid #334155 !important;
     border-radius: 10px;
-
-    padding: 15px;
+    min-height: 54px;
+    padding: 13px 15px;
     margin: 0;
-
-    min-height: 58px;
     box-sizing: border-box;
-
     color: #cbd5e1;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.5;
-
     transition: all 0.3s ease;
 }
 
-/* Coursework Hover Effect */
 #Education article > div:nth-child(2) ul li:hover {
     border-color: #087cf0 !important;
     background: #293b55 !important;
     transform: translateY(-3px);
 }
 
-/* Remove Unwanted Bullets */
 #Education article > div:nth-child(2) ul li::before,
 #Education article > div:nth-child(2) ul li::after {
     content: none !important;
     display: none !important;
 }
 
-/* Academic Highlights Box */
 #Education article > div:nth-child(3) {
     background: rgba(8, 124, 240, 0.06) !important;
-
     border: 1px solid rgba(8, 124, 240, 0.3) !important;
-    border-radius: 12px;
-
-    padding: 20px !important;
+    border-radius: 11px;
+    padding: 18px !important;
     margin: 0;
-
     box-sizing: border-box;
 }
 
-/* Academic Highlights Heading */
 #Education article > div:nth-child(3) h4 {
     color: #f8fafc;
-    font-size: 17px;
-    margin-bottom: 10px;
-}
-
-/* Academic Highlights Paragraph */
-#Education article > div:nth-child(3) p {
-    color: #94a3b8;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0;
-}
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 900px) {
-    #Education {
-        width: 94%;
-        padding: 30px 3%;
-    }
-
-    #Education article > div h3 {
-        font-size: 21px;
-    }
-}
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 600px) {
-    #Education {
-        width: 94%;
-        margin: 20px auto;
-        padding: 24px 16px;
-        border-radius: 12px;
-    }
-
-    #Education > h2 {
-        font-size: 25px;
-    }
-
-    #Education article {
-        gap: 18px;
-    }
-
-    #Education article > div:first-child {
-        padding: 16px !important;
-    }
-
-    #Education article > div h3 {
-        font-size: 19px;
-    }
-
-    #Education article > div:nth-child(2) ul {
-        grid-template-columns: 1fr;
-    }
-
-    #Education article > div:nth-child(2) ul li {
-        font-size: 13px;
-    }
-
-    #Education article > div:nth-child(3) {
-        padding: 16px !important;
-    }
-}
-
-#Education {
-    width: 90%;
-    max-width: 1350px;
-    margin: 30px auto;
-    padding: 32px 4%;
-
-    border-radius: 16px;
-    box-sizing: border-box;
-}
-
-/* Section Heading */
-#Education > h2 {
-    font-size: 28px;
-    margin-bottom: 24px;
-}
-
-/* Main Content Spacing */
-#Education article {
-    gap: 19px;
-}
-
-/* Degree Information Box */
-#Education article > div:first-child {
-    padding: 18px !important;
-    border-radius: 11px;
-}
-
-#Education article > div:first-child h3 {
-    font-size: 21px;
-    margin-bottom: 8px;
-}
-
-#Education article > div:first-child p {
-    font-size: 13.5px;
-    line-height: 1.6;
-}
-
-/* Coursework Heading */
-#Education article > div:nth-child(2) h4 {
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-/* Coursework Grid */
-#Education article > div:nth-child(2) ul {
-    gap: 11px 13px;
-}
-
-/* Coursework Boxes */
-#Education article > div:nth-child(2) ul li {
-    min-height: 54px;
-    padding: 13px 15px;
-
-    font-size: 13.5px;
-    line-height: 1.5;
-
-    border-radius: 10px;
-}
-
-/* Academic Highlights Box */
-#Education article > div:nth-child(3) {
-    padding: 18px !important;
-    border-radius: 11px;
-}
-
-#Education article > div:nth-child(3) h4 {
     font-size: 16px;
     margin-bottom: 9px;
 }
 
 #Education article > div:nth-child(3) p {
+    color: #94a3b8;
     font-size: 13.5px;
     line-height: 1.7;
+    margin: 0;
 }
 
-/* Tablet */
-@media (max-width: 900px) {
-    #Education {
-        width: 94%;
-        padding: 28px 3%;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    #Education {
-        width: 94%;
-        padding: 22px 15px;
-        margin: 20px auto;
-    }
-
-    #Education article {
-        gap: 16px;
-    }
-
-    #Education article > div:first-child h3 {
-        font-size: 18px;
-    }
-
-    #Education article > div:nth-child(2) ul {
-        grid-template-columns: 1fr;
-    }
-
-    #Education article > div:nth-child(2) ul li {
-        padding: 13px;
-    }
-
-    #Education article > div:nth-child(3) {
-        padding: 16px !important;
-    }
-}
-
-
-/* ==========================================
-   5. SKILLS SECTION (#Skills)
-   ========================================== */
-/* Skills Section Styling */
+/* ========================================== SKILLS SECTION (#Skills) ========================================== */
 .skills-section {
   padding: 80px 6%;
   max-width: 1400px;
@@ -869,7 +621,6 @@ iframe {
   color: #087cf0;
 }
 
-/* Skills Cards Grid Container */
 .skills-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -877,7 +628,6 @@ iframe {
   align-items: start;
 }
 
-/* Skill Card Card Styles */
 .skill-card {
   background: #111c30;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -912,7 +662,6 @@ iframe {
   font-weight: 700;
 }
 
-/* Individual Skill Rows & Progress Bar */
 .skills-list {
   display: flex;
   flex-direction: column;
@@ -965,20 +714,7 @@ iframe {
   transition: width 1s ease-in-out;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .skills-section {
-    padding: 50px 4%;
-  }
-
-  .skills-container {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================
-   6. PROJECTS SECTION (#Projects)
-   ========================================== */
+/* ========================================== PROJECTS SECTION (#Projects) ========================================== */
 #Projects {
     background-color: #0b1120;
     padding: 65px 8%;
@@ -1039,6 +775,7 @@ iframe {
     padding-top: 15px;
     display: flex;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 #Projects article a {
@@ -1054,9 +791,7 @@ iframe {
     text-decoration: underline;
 }
 
-/* ==========================================
-   7. EXPERIENCE & ACTIVITIES SECTION
-   ========================================== */
+/* ========================================== EXPERIENCE & ACTIVITIES SECTION  ========================================== */
 section[id="Experience&Activities"] {
     background-color: #0f172a;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1068,7 +803,7 @@ section[id="Experience&Activities"] article:hover {
     box-shadow: 0 12px 30px rgba(8, 124, 240, 0.15);
 }
 
-section[id="Experience&Activities"] > div > h2{
+section[id="Experience&Activities"] > div > h2 {
     margin-bottom: 90px;
 }
 
@@ -1105,9 +840,7 @@ section[id="Experience&Activities"] article > p:nth-of-type(2) {
     line-height: 1.6;
 }
 
-/* ==========================================
-   8. CONTACT & LINKS SECTION (#Contact)
-   ========================================== */
+/* ========================================== CONTACT & LINKS SECTION (#Contact) ========================================== */
 #Contact {
     background-color: #0b1120;
     display: flex;
@@ -1115,15 +848,17 @@ section[id="Experience&Activities"] article > p:nth-of-type(2) {
     align-items: center;
 }
 
-#Contact h2{
+#Contact h2 {
     margin-bottom: 70px !important;
 }
+
 #Contact article {
     background-color: #1e293b;
     border-radius: 12px;
     padding: 35px;
     border: 1px solid #334155;
     max-width: 700px;
+    width: 100%;
 }
 
 #Contact article > p {
@@ -1148,13 +883,13 @@ section[id="Experience&Activities"] article > p:nth-of-type(2) {
     gap: 10px;
     width: fit-content;
     transition: color 0.3s ease;
+    word-break: break-word;
 }
 
 #Contact article a:hover {
     color: #0073e6;
 }
 
-/* Download CV Button styling */
 #Contact article > div:nth-of-type(2) a {
     display: inline-block;
     background-color: #0073e6;
@@ -1163,7 +898,7 @@ section[id="Experience&Activities"] article > p:nth-of-type(2) {
     border-radius: 8px;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.3s ease; 
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 #Contact article > div:nth-of-type(2) a:hover {
@@ -1171,17 +906,138 @@ section[id="Experience&Activities"] article > p:nth-of-type(2) {
     transform: translateY(-2px);
 }
 
-.cv-button{
+.cv-button {
     display: flex;
     flex-direction: row;
     gap: 100px;
     margin-top: 20px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
-/* ==========================================
-   9. MOBILE RESPONSIVENESS (Media Query)
-   ========================================== */
+/* ========================================== DESKTOP & LAPTOP RESPONSIVENESS ========================================== */
+@media (max-width: 1280px) {
+    section {
+        padding: 65px 6%;
+    }
+
+    #home {
+        gap: 50px;
+    }
+
+    #home > div:first-child h1 {
+        font-size: 2.6rem;
+    }
+
+    .profile {
+        min-height: 420px;
+    }
+
+    .profile-portrait {
+        width: min(380px, 100%);
+    }
+
+    .profile-image {
+        width: 350px;
+    }
+
+    #About {
+        gap: 24px;
+    }
+
+    .cv-button {
+        gap: 40px;
+    }
+}
+
+/* ========================================== TABLET RESPONSIVENESS ========================================== */
+@media (max-width: 1024px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 4%;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
+    }
+
+    header nav ul li a {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+
+    #home {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+        min-height: auto;
+        padding-top: 40px;
+    }
+
+    #home > div:first-child {
+        align-items: center;
+    }
+
+    #home > div:first-child > p:nth-of-type(3) {
+        max-width: 100%;
+    }
+
+    .stats-container {
+        max-width: 100%;
+    }
+
+    .profile {
+        min-height: 360px;
+    }
+
+    .profile-portrait {
+        width: min(320px, 100%);
+    }
+
+    .profile-image {
+        width: 300px;
+    }
+
+    #About,
+    .about-container {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .map-container iframe {
+        min-height: 280px;
+    }
+
+    #Education {
+        width: 94%;
+        padding: 28px 3%;
+    }
+
+    #Education article > div h3 {
+        font-size: 20px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #Projects > div > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section[id="Experience&Activities"] > div > h2,
+    #Contact h2 {
+        margin-bottom: 45px !important;
+    }
+
+    .cv-button {
+        gap: 20px;
+    }
+}
+
 @media (max-width: 850px) {
     section {
         padding: 50px 5%;
@@ -1208,6 +1064,142 @@ section[id="Experience&Activities"] article > p:nth-of-type(2) {
     }
 
     #Contact article {
-        padding: 20px;
+        padding: 24px;
+    }
+}
+
+/* ========================================== MOBILE RESPONSIVENESS ========================================== */
+@media (max-width: 768px) {
+    .stats-container {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .skills-section {
+        padding: 50px 4%;
+    }
+
+    .skills-container,
+    #Projects > div > div,
+    section[id="Experience&Activities"] > div > div {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .cv-button {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    #Contact article > div:nth-of-type(2) a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 12px 4%;
+        border-radius: 10px;
+    }
+
+    header h2 {
+        font-size: 1.35rem;
+    }
+
+    header nav ul {
+        gap: 6px 8px;
+    }
+
+    header nav ul li a {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+
+    section,
+    #Projects {
+        padding: 40px 4%;
+    }
+
+    section h2 {
+        font-size: 1.75rem;
+    }
+
+    #home > div:first-child > p:nth-of-type(2) {
+        font-size: 1.45rem;
+    }
+
+    #home > div:first-child h1 {
+        font-size: 1.95rem;
+    }
+
+    #home div:nth-of-type(1) > div:nth-of-type(2) {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    #home div:nth-of-type(1) > div:nth-of-type(2) a {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .profile {
+        min-height: 280px;
+    }
+
+    .profile-portrait {
+        width: min(240px, 100%);
+    }
+
+    .profile-image {
+        width: 220px;
+    }
+
+    #About ul {
+        grid-template-columns: 1fr;
+    }
+
+    .map-container iframe {
+        min-height: 220px;
+    }
+
+    #Education {
+        width: 94%;
+        padding: 22px 15px;
+        margin: 20px auto;
+        border-radius: 12px;
+    }
+
+    #Education > h2 {
+        font-size: 24px;
+    }
+
+    #Education article {
+        gap: 16px;
+    }
+
+    #Education article > div:first-child h3 {
+        font-size: 18px;
+    }
+
+    #Education article > div:nth-child(2) ul {
+        grid-template-columns: 1fr;
+    }
+
+    #Education article > div:nth-child(2) ul li {
+        padding: 13px;
+    }
+
+    #Education article > div:nth-child(3) {
+        padding: 16px !important;
+    }
+
+    #Contact article {
+        padding: 18px;
     }
 }
