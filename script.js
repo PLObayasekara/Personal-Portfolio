@@ -20,3 +20,27 @@ window.addEventListener("scroll", () => {
         }
     });
 });
+
+
+function sendContactEmail(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("fullname").value;
+    const email = document.getElementById("email").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    const recipient = "prageethmeemure.02@gmail.com";
+
+    const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message;
+
+    const mailtoLink =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailtoLink;
+}
